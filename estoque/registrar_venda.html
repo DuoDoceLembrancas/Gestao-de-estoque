@@ -1,0 +1,78 @@
+{% extends 'base.html' %} 
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            
+            <h2>🛒 Registrar Venda de Produto Acabado</h2>
+            <p>
+                Use esta página para registrar a venda dos seus produtos finalizados 
+                (como biscoitos, bolos, etc.) e calcular o lucro.
+            </p>
+            <hr>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div classauto="alert {% if message.tags == 'success' %}alert-success{% else %}alert-danger{% endif %}" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form method="POST" novalidate>
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {% for error in form.non_field_errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label for="{{ form.produto.id_for_label }}" class="form-label">
+                                {{ form.produto.label }}
+                            </label>
+                            {{ form.produto }}
+                            {% if form.produto.errors %}
+                                <div class="text-danger small">{{ form.produto.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.quantidade_vendida.id_for_label }}" class="form-label">
+                                {{ form.quantidade_vendida.label }}
+                            </label>
+                            {{ form.quantidade_vendida }}
+                            {% if form.quantidade_vendida.errors %}
+                                <div class="text-danger small">{{ form.quantidade_vendida.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.preco_venda_total.id_for_label }}" class="form-label">
+                                {{ form.preco_venda_total.label }}
+                            </label>
+                            {{ form.preco_venda_total }}
+                            {% if form.preco_venda_total.errors %}
+                                <div class="text-danger small">{{ form.preco_venda_total.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <button type="submit" class="btn btn-success">
+                            Registrar Venda
+                        </button>
+                        <a href="{% url 'menu_principal' %}" class="btn btn-secondary">
+                            Voltar ao Menu
+                        </a>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

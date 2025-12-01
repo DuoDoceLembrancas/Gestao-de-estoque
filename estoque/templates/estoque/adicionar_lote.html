@@ -1,0 +1,77 @@
+{% extends 'estoque/base.html' %}
+
+{% block content %}
+    <h2 class="mb-4">Adicionar Lote de Ingrediente</h2>
+
+    <form method="POST" action="{% url 'adicionar_lote' %}">
+
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="{{ form.produto.id_for_label }}" class="form-label">
+                {{ form.produto.label }}
+            </label>
+            {{ form.produto }}
+            {% if form.produto.errors %}
+                <div class="text-danger small">{{ form.produto.errors|join:", " }}</div>
+            {% endif %}
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label for="{{ form.quantidade_compra.id_for_label }}" class="form-label">
+                    {{ form.quantidade_compra.label }}
+                </label>
+                {{ form.quantidade_compra }}
+                {% if form.quantidade_compra.errors %}
+                    <div class="text-danger small">{{ form.quantidade_compra.errors|join:", " }}</div>
+                {% endif %}
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label for="{{ form.unidade_compra.id_for_label }}" class="form-label">
+                    {{ form.unidade_compra.label }}
+                </label>
+                {{ form.unidade_compra }}
+                {% if form.unidade_compra.errors %}
+                    <div class="text-danger small">{{ form.unidade_compra.errors|join:", " }}</div>
+                {% endif %}
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label for="{{ form.custo_total_compra.id_for_label }}" class="form-label">
+                    {{ form.custo_total_compra.label }}
+                </label>
+                {{ form.custo_total_compra }}
+                {% if form.custo_total_compra.errors %}
+                    <div class="text-danger small">{{ form.custo_total_compra.errors|join:", " }}</div>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {{ form.non_field_errors|join:", " }}
+            </div>
+        {% endif %}
+
+        <hr>
+
+        <button type="submit" class="btn btn-success btn-lg">
+            Salvar Lote
+        </button>
+
+        <a href="{% url 'menu_principal' %}" class="btn btn-secondary btn-lg">
+            Voltar ao Menu
+        </a>
+
+    </form>
+
+    <script>
+        document.querySelectorAll('form select, form input').forEach(function(el) {
+            if (el.type !== 'checkbox') {
+                el.classList.add('form-control');
+            }
+        });
+    </script>
+{% endblock %}

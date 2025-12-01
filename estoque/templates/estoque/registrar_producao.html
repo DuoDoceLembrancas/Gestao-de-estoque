@@ -1,0 +1,54 @@
+{% extends 'estoque/base.html' %}
+
+{% block content %}
+    <h2 class="mb-4">Registrar Produção de Receita</h2>
+    
+    <form method="POST" action="{% url 'registrar_producao' %}">
+        {% csrf_token %}
+        
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {{ form.non_field_errors|join:", " }}
+            </div>
+        {% endif %}
+
+        <div class="mb-3">
+            <label for="{{ form.receita.id_for_label }}" class="form-label">
+                {{ form.receita.label }}
+            </label>
+            {{ form.receita }}
+            {% if form.receita.errors %}
+                <div class="text-danger small">{{ form.receita.errors|join:", " }}</div>
+            {% endif %}
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="{{ form.quantidade_produzida.id_for_label }}" class="form-label">
+                    {{ form.quantidade_produzida.label }}
+                </label>
+                {{ form.quantidade_produzida }}
+                {% if form.quantidade_produzida.errors %}
+                    <div class="text-danger small">{{ form.quantidade_produzida.errors|join:", " }}</div>
+                {% endif %}
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="{{ form.preco_venda_total.id_for_label }}" class="form-label">
+                    {{ form.preco_venda_total.label }}
+                </label>
+                {{ form.preco_venda_total }}
+                {% if form.preco_venda_total.errors %}
+                    <div class="text-danger small">{{ form.preco_venda_total.errors|join:", " }}</div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <hr>
+        <button type="submit" class="btn btn-success btn-lg">
+            Registrar Produção
+        </button>
+        <a href="{% url 'menu_principal' %}" class="btn btn-secondary btn-lg">
+            Voltar ao Menu
+        </a>
+    </form>
+{% endblock %}

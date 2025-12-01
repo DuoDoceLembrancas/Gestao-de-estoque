@@ -1,0 +1,39 @@
+{% extends 'estoque/base.html' %}
+{% load l10n %} {% block content %}
+    <h2 class="mb-4">Estoque Atual (Total)</h2>
+
+    {% if not estoque_lista %}
+        <p class="alert alert-info">Estoque de ingredientes está vazio.</p>
+    {% else %}
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Ingrediente</th>
+                    <th class="text-end">Quantidade Total</th>
+                    <th>Unidade</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in estoque_lista %}
+                    <tr>
+                        <td>{{ item.nome }}</td>
+                        <td class="text-end">{{ item.quantidade_total|floatformat:2|localize }}</td>
+                        <td>{{ item.unidade_base }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+    
+    <hr class="my-4">
+    
+    <div class="card bg-light">
+        <div class="card-body text-center">
+            <h5 class="card-title">Lucro Total Realizado</h5>
+            <p class="card-text fs-2 fw-bold text-success">
+                R$ {{ lucro_total|floatformat:2|localize }}
+            </p>
+        </div>
+    </div>
+    
+{% endblock %}

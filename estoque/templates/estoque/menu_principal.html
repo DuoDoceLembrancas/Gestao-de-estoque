@@ -1,0 +1,34 @@
+{% extends 'estoque/base.html' %}
+
+{% block content %}
+    <h2 class="mb-4">Menu Principal</h2>
+        <p>Bem-vindo ao seu sistema de gerenciamento de estoque.</p>
+        
+        <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+            <a href="{% url 'registrar_producao' %}" class="btn btn-success btn-lg me-md-2">
+                Registrar Produção
+            </a>
+            <a href="{% url 'adicionar_lote' %}" class="btn btn-primary btn-lg">
+                Adicionar Lote (Estoque)
+            </a>
+            <a href="{% url 'visualizar_estoque' %}" class="btn btn-info btn-lg">
+                Visualizar Estoque
+            </a>
+        </div>
+        
+        <hr class="my-4">
+    <h4>Últimos Lotes Adicionados:</h4>
+    {% if ultimos_lotes %}
+        <ul class="list-group">
+            {% for lote in ultimos_lotes %}
+                <li class="list-group-item">
+                    {{ lote.data_compra|date:"d/m/Y H:i" }} - 
+                    <strong>{{ lote.produto.nome }}</strong>: 
+                    {{ lote.quantidade_atual|floatformat:2 }} {{ lote.produto.unidade_base }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Nenhum lote adicionado ainda.</p>
+    {% endif %}
+{% endblock %}

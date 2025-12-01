@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+
+    <h2>📦 Estoque Atual e Lucro</h2>
+    <p>Veja o status do seu estoque e o lucro total realizado.</p>
+    <hr>
+
+    <div class="row">
+        <div class="col-md-12 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">💰 Lucro Total Realizado</h5>
+                    <h2 class="card-text text-success">
+                        R$ {{ lucro_total|floatformat:2 }}
+                    </h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h4>🍪 Produtos Acabados (Prontos para Venda)</h4>
+            
+            {% if estoque_acabados %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Quantidade em Estoque</th>
+                                <th>Unidade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in estoque_acabados %}
+                            <tr>
+                                <td>{{ item.nome }}</td>
+                                <td>{{ item.quantidade_total|floatformat:2 }}</td>
+                                <td>{{ item.unidade_base }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-warning" role="alert">
+                    Nenhum produto acabado em estoque no momento.
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="col-md-6">
+            <h4>🌾 Ingredientes (Matéria-prima)</h4>
+            
+            {% if estoque_ingredientes %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Ingrediente</th>
+                                <th>Quantidade em Estoque</th>
+                                <th>Unidade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in estoque_ingredientes %}
+                            <tr>
+                                <td>{{ item.nome }}</td>
+                                <td>{{ item.quantidade_total|floatformat:2 }}</td>
+                                <td>{{ item.unidade_base }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-warning" role="alert">
+                    Nenhum ingrediente em estoque no momento.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <hr>
+    <a href="{% url 'menu_principal' %}" class="btn btn-secondary mt-3">
+        Voltar ao Menu
+    </a>
+
+</div>
+{% endblock %}

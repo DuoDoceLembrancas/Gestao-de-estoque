@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Menu Principal - Controle de Biscoitos</h2>
+    <p>Bem-vindo, Marcelo. Selecione a ação que deseja realizar.</p>
+    <hr>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">💰 Lucro Total Realizado</h5>
+                    <h2 class="card-text text-success">
+                        R$ {{ lucro_total|default:"0.00"|floatformat:2 }}
+                    </h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">🛒 Registrar Venda</h5>
+                    <p class="card-text">Vendeu biscoitos? Registre aqui para dar baixa no estoque e calcular o lucro.</p>
+                    <a href="{% url 'registrar_venda' %}" class="btn btn-success">
+                        Ir para Vendas
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">👨‍🍳 Registrar Produção</h5>
+                    <p class="card-text">Produziu uma nova receita? Use ingredientes do estoque para criar produtos acabados.</p>
+                    <a href="{% url 'registrar_producao' %}" class="btn btn-primary">
+                        Ir para Produção
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">🚚 Adicionar Lote (Compra)</h5>
+                    <p class="card-text">Comprar ingredientes (matéria-prima) e adicionar ao estoque.</p>
+                    <a href="{% url 'adicionar_lote' %}" class="btn btn-primary">
+                        Adicionar Ingredientes
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">📦 Visualizar Estoque</h5>
+                    <p class="card-text">Ver o que há em estoque (ingredientes e produtos) e o lucro total.</p>
+                    <a href="{% url 'visualizar_estoque' %}" class="btn btn-secondary">
+                        Ver Estoque
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <h4>Últimos Lotes Adicionados (Ingredientes ou Produção)</h4>
+    {% if ultimos_lotes %}
+    <div class="table-responsive">
+        <table class="table table-striped table-sm">
+            <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Quantidade</th>
+                    <th>Custo Unitário (R$)</th>
+                    <th>Data</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for lote in ultimos_lotes %}
+                <tr>
+                    <td>{{ lote.produto.nome }}</td>
+                    <td>{{ lote.quantidade_atual|floatformat:2 }} {{ lote.produto.unidade_base }}</td>
+                    <td>{{ lote.preco_custo_unitario_base|floatformat:6 }}</td>
+                    <td>{{ lote.data_compra|date:"d/m/Y H:i" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p>Nenhum lote registrado ainda.</p>
+    {% endif %}
+
+</div>
+{% endblock %}
